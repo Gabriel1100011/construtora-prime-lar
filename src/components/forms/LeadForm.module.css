@@ -1,0 +1,150 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 0.95rem;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--project-accent);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.inputError {
+  border-color: var(--color-error);
+}
+
+.errorText {
+  font-size: 0.78rem;
+  color: var(--color-error);
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.35rem;
+}
+
+.submitBtn {
+  flex: 1 1 210px;
+}
+
+/* Variante escura para seções de contraste */
+.dark .label {
+  color: var(--color-ink-inverse);
+}
+
+.dark .input,
+.dark .textarea {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(247, 246, 243, 0.22);
+  color: #FFFFFF;
+}
+
+.dark .input option {
+  background-color: #1B1917;
+  color: #FFFFFF;
+}
+
+.dark .input::placeholder,
+.dark .textarea::placeholder {
+  color: rgba(247, 246, 243, 0.45);
+}
+
+.dark .input:focus,
+.dark .textarea:focus {
+  border-color: var(--project-accent);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .errorText {
+  color: #FF8A80;
+}
+
+/* Estado de confirmação */
+.confirmation {
+  padding: 2rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.confirmation.dark {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-border-inverse);
+  color: var(--color-ink-inverse);
+}
+
+.confirmIcon {
+  color: var(--color-whatsapp);
+}
+
+.confirmTitle {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.confirmText {
+  font-size: 0.95rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.65;
+}
+
+.confirmation.dark .confirmText {
+  color: var(--color-ink-inverse-muted);
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

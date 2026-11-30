@@ -1,34 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Construtora Prime Lar — Website Institucional
 
-## Getting Started
+Website institucional multi-páginas da **Construtora Prime Lar** (Belo Horizonte – MG), desenvolvido com **Next.js (App Router + exportação estática / SSG)**, **TypeScript** e **CSS Modules**, tendo o **Edifício Maria Alice** (*Bairro União*) como empreendimento principal em destaque.
 
-First, run the development server:
+## Rotas Principais
+
+- `/` — Home institucional com o Edifício Maria Alice em destaque
+- `/sobre` — A Construtora Prime Lar e seus pilares construtivos
+- `/empreendimentos` — Portfólio com filtros interativos por status (*Em Obras*, *Lançamento*, *Pronto para Morar*)
+- `/empreendimentos/edificio-maria-alice` — Página completa do empreendimento (planta interativa com zoom, estágio da obra, galeria filtrável com lightbox, mapa Google Maps + vista aérea do book e formulário contextual)
+- `/contato` — Canais diretos e formulário híbrido (e-mail + WhatsApp)
+
+## Como Rodar Localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publicação (GitHub Pages / Vercel / Netlify)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **GitHub Pages (online):** `https://gabriel1100011.github.io/construtora-prime-lar/`
+- **Build para GitHub Pages (com `basePath`):**
+  ```bash
+  npm run build:gh-pages
+  ```
+- **Build para domínio raiz (Vercel / Netlify):**
+  ```bash
+  npm run build
+  ```
 
-## Learn More
+Os arquivos estáticos finais são gerados na pasta `out/` (já contendo `.nojekyll`).
 
-To learn more about Next.js, take a look at the following resources:
+## Como Adicionar Novos Empreendimentos ou Atualizar o Estágio da Obra
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Adicione as imagens otimizadas em `public/images/empreendimentos/<slug>/`.
+2. Edite `src/data/empreendimentos.ts`:
+   - Para atualizar o progresso da obra do **Edifício Maria Alice**, edite o bloco `obra` (`percentualGeral` e `etapas`).
+   - Para cadastrar novos projetos (entregues, em obras ou lançamentos), adicione um novo item ao array `EMPREENDIMENTOS`. As rotas dinâmicas e filtros são gerados automaticamente.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Configurar Envio Automático por E-mail (Opcional)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copie `.env.example` para `.env.local` e configure `NEXT_PUBLIC_FORM_ENDPOINT` (Formspree ou Web3Forms) apontando para `construtoraprimelar@gmail.com`. Mesmo sem essa variável, o formulário valida todos os campos e oferece envio imediato pelo WhatsApp `(31) 98341-8566`.

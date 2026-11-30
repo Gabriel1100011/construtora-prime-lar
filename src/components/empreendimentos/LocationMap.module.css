@@ -1,0 +1,175 @@
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.heading {
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.addressBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+}
+
+.pinIcon {
+  color: var(--project-accent);
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+}
+
+.street {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.city {
+  font-size: 0.88rem;
+  color: var(--color-ink-secondary);
+}
+
+.landmarks {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.landmarkItem {
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.landmarkCat {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--project-accent);
+}
+
+.landmarkName {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.landmarkDetail {
+  font-size: 0.87rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.55;
+}
+
+.actions {
+  padding-top: 0.35rem;
+}
+
+.mapCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.switcher {
+  display: inline-flex;
+  align-self: flex-start;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 0.25rem;
+  gap: 0.25rem;
+}
+
+.switchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  border-radius: var(--radius-xs);
+  transition: all var(--duration-fast) var(--ease-editorial);
+}
+
+.switchBtn:hover {
+  color: var(--color-ink);
+}
+
+.switchBtnActive {
+  background-color: var(--project-dark);
+  color: #FFFFFF;
+}
+
+.switchBtnActive:hover {
+  color: #FFFFFF;
+}
+
+.mapFrame {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  min-height: 440px;
+}
+
+.iframe {
+  width: 100%;
+  height: 480px;
+  border: 0;
+  display: block;
+}
+
+.aerialFigure {
+  display: flex;
+  flex-direction: column;
+}
+
+.aerialImg {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+}
+
+.aerialCaption {
+  padding: 0.85rem 1.15rem;
+  font-size: 0.8rem;
+  color: var(--color-ink-secondary);
+  background-color: var(--project-surface-warm);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 960px) {
+  .wrapper {
+    grid-template-columns: 0.92fr 1.18fr;
+    gap: 3rem;
+  }
+
+  .iframe {
+    height: 540px;
+  }
+
+  .aerialImg {
+    height: 500px;
+  }
+}

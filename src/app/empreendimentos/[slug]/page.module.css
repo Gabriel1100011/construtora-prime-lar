@@ -1,0 +1,417 @@
+.pageRoot {
+  background-color: var(--project-bg);
+}
+
+/* Hero do Empreendimento */
+.hero {
+  position: relative;
+  min-height: clamp(580px, 82vh, 820px);
+  display: flex;
+  align-items: flex-end;
+  padding-top: 3rem;
+  padding-bottom: 0;
+  background-color: var(--project-dark);
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(22, 19, 17, 0.94) 0%,
+    rgba(22, 19, 17, 0.62) 45%,
+    rgba(22, 19, 17, 0.34) 100%
+  );
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.breadcrumb a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.heroText {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.statusTag {
+  padding: 0.32rem 0.78rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background-color: var(--project-accent);
+  color: #FFFFFF;
+  border-radius: var(--radius-xs);
+}
+
+.locationLabel {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.heroTitle {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 1.02;
+  color: #FFFFFF;
+}
+
+.heroTagline {
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 580px;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.35rem;
+}
+
+.kpiBar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 0.75rem;
+}
+
+.kpiItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kpiLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.kpiValue {
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* Sub-navegação interna sticky */
+.subNav {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 60;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.subNavInner {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 0.95rem;
+}
+
+.subNavInner::-webkit-scrollbar {
+  display: none;
+}
+
+.subNavLink {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.subNavLink:hover {
+  color: var(--project-accent);
+}
+
+/* Seções Alternadas */
+.conceptSection {
+  background-color: var(--project-bg);
+  scroll-margin-top: calc(var(--header-height) + 74px);
+}
+
+.warmSection {
+  background-color: var(--project-surface-warm);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: calc(var(--header-height) + 74px);
+}
+
+.sectionHeader {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.sectionHeading {
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.sectionLead {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+}
+
+/* Conceito & Diferenciais */
+.conceptGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.conceptText {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.paragraph {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-ink-secondary);
+}
+
+.conceptMedia {
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.conceptImage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.diffBlock {
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.diffHeading {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--project-accent);
+  margin-bottom: 1.75rem;
+}
+
+.diffGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.diffCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.diffIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xs);
+  background-color: var(--project-accent-soft);
+  color: var(--project-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+.diffTitle {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.diffDesc {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--color-ink-secondary);
+}
+
+/* Contato Contextual em Basalto */
+.contactSection {
+  background-color: var(--project-dark);
+  color: var(--color-ink-inverse);
+  scroll-margin-top: calc(var(--header-height) + 56px);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.eyebrowInverse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E2B485;
+}
+
+.eyebrowInverse::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.contactTitle {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+
+.contactDesc {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--color-ink-inverse-muted);
+}
+
+.contactChannels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 0.4rem;
+}
+
+.channelLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.channelLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legalNote {
+  margin-top: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border-inverse);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: rgba(247, 246, 243, 0.56);
+}
+
+.formWrapper {
+  background-color: var(--project-dark-elevated);
+  border: 1px solid var(--color-border-inverse);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 768px) {
+  .kpiBar {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .diffGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .conceptGrid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+  }
+
+  .diffGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contactGrid {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 4rem;
+  }
+}

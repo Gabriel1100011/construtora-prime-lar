@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:gh-pages": "NEXT_PUBLIC_BASE_PATH=/construtora-prime-lar NEXT_PUBLIC_SITE_URL=https://gabriel1100011.github.io/construtora-prime-lar next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
